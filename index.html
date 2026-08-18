@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="REQUIEM - Futuristic E-Sports Tournament โรงเรียนเมตตาวิทยา"
+  >
+
+  <title>REQUIEM | E-Sports Tournament</title>
+
+  <style>
+    /* =========================
+       RESET
+    ========================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg: #05050b;
+      --bg-soft: #0a0a15;
+      --card: #0d0d1b;
+
+      --blue: #2477ff;
+      --blue-light: #4da3ff;
+
+      --purple: #9b35ff;
+      --purple-light: #c16cff;
+
+      --text: #f4f4ff;
+      --muted: #9191a8;
+
+      --border: rgba(89, 95, 255, 0.25);
+
+      --gradient: linear-gradient(
+        135deg,
+        #2477ff,
+        #9b35ff
+      );
+    }
+
+    body {
+      font-family: Arial, "Tahoma", sans-serif;
+      background:
+        radial-gradient(circle at 50% 50%, #0a0710 0%, #030308 52%, #010104 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      opacity: .2;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.28) 0 1px, transparent 1.5px);
+      background-size: 95px 95px;
+      animation: starsDrift 30s linear infinite;
+      mask-image: linear-gradient(to bottom, black 0%, rgba(0,0,0,.8) 70%, transparent 100%);
+    }
+
+    /* =========================
+       BLACK HOLE BACKGROUND
+    ========================= */
+
+    .black-hole-field {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .black-hole {
+      position: absolute;
+      width: 260px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 0 20px rgba(145, 57, 255, .18));
+      animation: holeFloat 18s ease-in-out infinite alternate;
+    }
+
+    .black-hole::before {
+      content: "";
+      position: absolute;
+      inset: 17%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 45% 40%,
+          #000 0 47%,
+          #020106 57%,
+          rgba(21, 6, 32, .92) 70%,
+          transparent 73%);
+      box-shadow:
+        0 0 35px 10px rgba(0,0,0,.95),
+        0 0 80px 20px rgba(93, 21, 171, .12);
+      z-index: 3;
+    }
+
+    .black-hole::after {
+      content: "";
+      position: absolute;
+      inset: 2%;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at center,
+          transparent 45%,
+          rgba(182, 76, 255, .08) 50%,
+          rgba(142, 35, 240, .24) 54%,
+          rgba(89, 24, 169, .46) 60%,
+          rgba(31, 8, 58, .12) 68%,
+          transparent 76%);
+      filter: blur(2px);
+      animation: accretionPulse 3.8s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .black-hole .ring {
+      position: absolute;
+      inset: 7%;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: rgba(220, 141, 255, .95);
+      border-left-color: rgba(141, 48, 255, .82);
+      border-right-color: rgba(95, 25, 190, .35);
+      transform: rotateX(64deg) rotateZ(12deg);
+      box-shadow:
+        0 0 10px rgba(190, 91, 255, .75),
+        0 0 28px rgba(126, 36, 226, .55),
+        0 0 65px rgba(92, 26, 164, .28);
+      filter: blur(.25px);
+      animation: ringSpin 7s linear infinite;
+      z-index: 2;
+    }
+
+    .black-hole .ring.ring-2 {
+      inset: 0;
+      border-width: 2px;
+      border-top-color: rgba(255, 194, 255, .65);
+      border-bottom-color: rgba(105, 30, 210, .55);
+      transform: rotateX(69deg) rotateZ(-18deg);
+      animation: ringSpinReverse 10s linear infinite;
+      opacity: .85;
+    }
+
+    .black-hole .glow {
+      position: absolute;
+      inset: -4%;
+      border-radius: 50%;
+      background: radial-gradient(circle,
+        transparent 48%,
+        rgba(177, 71, 255, .18) 55%,
+        transparent 70%);
+      filter: blur(12px);
+      animation: glowPulse 4s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .black-hole.one {
+      left: -80px;
+      top: 18%;
+      width: 310px;
+      animation-duration: 20s;
+    }
+
+    .black-hole.two {
+      right: -100px;
+      top: 8%;
+      width: 350px;
+      animation-duration: 24s;
+      animation-delay: -5s;
+      opacity: .9;
+    }
+
+    .black-hole.three {
+      left: 38%;
+      bottom: -150px;
+      width: 390px;
+      animation-duration: 22s;
+      animation-delay: -9s;
+      opacity: .7;
+    }
+
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1150px, 90%);
+      margin: auto;
+    }
+
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+
+      width: 100%;
+
+      z-index: 1000;
+
+      background: rgba(5, 5, 11, 0.85);
+
+      backdrop-filter: blur(15px);
+
+      border-bottom:
+        1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 75px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: Arial, sans-serif;
+
+      font-size: 1.35rem;
+      font-weight: 900;
+
+      letter-spacing: 5px;
+
+      background: var(--gradient);
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+
+      list-style: none;
+
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #c9c9da;
+
+      font-size: .95rem;
+
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-light);
+
+      text-shadow:
+        0 0 12px
+        rgba(77, 163, 255, .8);
+    }
+
+    .menu-btn {
+      display: none;
+
+      border: none;
+      background: transparent;
+
+      color: white;
+
+      font-size: 1.8rem;
+
+      cursor: pointer;
+    }
+
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 100vh;
+
+      display: flex;
+      align-items: center;
+
+      position: relative;
+
+      overflow: hidden;
+
+      padding-top: 75px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+
+      position: absolute;
+
+      border-radius: 50%;
+
+      filter: blur(80px);
+
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 350px;
+      height: 350px;
+
+      background:
+        rgba(36, 119, 255, .16);
+
+      left: -120px;
+      top: 20%;
+    }
+
+    .hero::after {
+      width: 400px;
+      height: 400px;
+
+      background:
+        rgba(155, 53, 255, .14);
+
+      right: -150px;
+      bottom: 5%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+
+      max-width: 800px;
+    }
+
+    .badge {
+      display: inline-block;
+
+      padding: 7px 16px;
+
+      border:
+        1px solid
+        rgba(77, 163, 255, .45);
+
+      background:
+        rgba(36, 119, 255, .08);
+
+      color: var(--blue-light);
+
+      border-radius: 30px;
+
+      font-size: .8rem;
+
+      letter-spacing: 2px;
+
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: Arial, sans-serif;
+
+      font-size:
+        clamp(4rem, 12vw, 9rem);
+
+      line-height: .95;
+
+      letter-spacing: 8px;
+
+      margin-bottom: 20px;
+
+      background:
+        linear-gradient(
+          90deg,
+          #ffffff,
+          #55a7ff 45%,
+          #ae4fff 80%
+        );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      color: transparent;
+
+      text-shadow:
+        0 0 40px
+        rgba(36, 119, 255, .18);
+    }
+
+    .hero h2 {
+      font-size:
+        clamp(1.1rem, 2vw, 1.5rem);
+
+      font-weight: 400;
+
+      color: #d6d6e8;
+
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--muted);
+
+      max-width: 650px;
+
+      margin-bottom: 32px;
+
+      font-size: 1.05rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+
+      gap: 15px;
+
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      min-height: 50px;
+
+      padding: 0 27px;
+
+      border-radius: 7px;
+
+      font-weight: 700;
+
+      transition: .3s;
+
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+
+      box-shadow:
+        0 0 25px
+        rgba(99, 66, 255, .35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 0 40px
+        rgba(99, 66, 255, .55);
+    }
+
+    .btn-outline {
+      border:
+        1px solid
+        rgba(77, 163, 255, .45);
+
+      color: var(--blue-light);
+
+      background:
+        rgba(255,255,255,.02);
+    }
+
+    .btn-outline:hover {
+      background:
+        rgba(36,119,255,.1);
+
+      transform: translateY(-3px);
+    }
+
+
+    /* =========================
+       SECTIONS
+    ========================= */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      text-align: center;
+
+      margin-bottom: 55px;
+    }
+
+    .section-title span {
+      font-size: .75rem;
+
+      color: var(--purple-light);
+
+      letter-spacing: 4px;
+
+      font-weight: 700;
+    }
+
+    .section-title h2 {
+      font-size:
+        clamp(1.7rem, 4vw, 2.8rem);
+
+      margin-top: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+
+      max-width: 650px;
+
+      margin: 10px auto 0;
+    }
+
+
+    /* =========================
+       EVENT INFO
+    ========================= */
+
+    .info-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 20px;
+    }
+
+    .info-card {
+      padding: 30px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(15,15,30,.95),
+          rgba(9,9,18,.95)
+        );
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 12px;
+
+      text-align: center;
+
+      transition: .3s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-6px);
+
+      border-color:
+        rgba(77, 163, 255, .65);
+
+      box-shadow:
+        0 15px 40px
+        rgba(36,119,255,.1);
+    }
+
+    .info-icon {
+      font-size: 2rem;
+
+      margin-bottom: 10px;
+    }
+
+    .info-card h3 {
+      margin-bottom: 5px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+    }
+
+
+    /* =========================
+       ACTIVITIES
+    ========================= */
+
+    .activity-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 22px;
+    }
+
+    .activity-card {
+      min-height: 300px;
+
+      padding: 30px;
+
+      position: relative;
+
+      overflow: hidden;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: flex-end;
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 14px;
+
+      background:
+        linear-gradient(
+          to top,
+          #080811 15%,
+          transparent 80%
+        ),
+        radial-gradient(
+          circle at 70% 20%,
+          rgba(155,53,255,.18),
+          transparent 35%
+        ),
+        #0c0c19;
+
+      transition: .35s;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-8px);
+
+      border-color:
+        var(--purple);
+
+      box-shadow:
+        0 15px 50px
+        rgba(155,53,255,.15);
+    }
+
+    .activity-number {
+      position: absolute;
+
+      top: 20px;
+      right: 25px;
+
+      color:
+        rgba(255,255,255,.1);
+
+      font-size: 4rem;
+
+      font-weight: 900;
+    }
+
+    .activity-icon {
+      font-size: 2.5rem;
+
+      margin-bottom: 10px;
+    }
+
+    .activity-card h3 {
+      font-size: 1.4rem;
+    }
+
+    .activity-card p {
+      color: var(--muted);
+
+      font-size: .9rem;
+    }
+
+
+    /* =========================
+       GAMES
+    ========================= */
+
+    .game-list {
+      display: grid;
+
+      gap: 15px;
+    }
+
+    .game-item {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding: 20px 25px;
+
+      border:
+        1px solid var(--border);
+
+      background:
+        rgba(12,12,25,.75);
+
+      border-radius: 10px;
+
+      transition: .3s;
+    }
+
+    .game-item:hover {
+      border-color:
+        var(--blue);
+
+      background:
+        rgba(36,119,255,.06);
+
+      transform: translateX(5px);
+    }
+
+    .game-name {
+      display: flex;
+
+      align-items: center;
+
+      gap: 15px;
+    }
+
+    .game-logo {
+      width: 50px;
+      height: 50px;
+
+      display: grid;
+
+      place-items: center;
+
+      background:
+        linear-gradient(
+          135deg,
+          #101d42,
+          #24104a
+        );
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 8px;
+
+      font-size: 1.4rem;
+    }
+
+    .game-name h3 {
+      font-size: 1.05rem;
+    }
+
+    .game-name p {
+      color: var(--muted);
+
+      font-size: .8rem;
+    }
+
+    .status {
+      color: #7eb7ff;
+
+      font-size: .8rem;
+
+      padding: 5px 12px;
+
+      border:
+        1px solid
+        rgba(77,163,255,.25);
+
+      border-radius: 20px;
+    }
+
+
+    /* =========================
+       SCHEDULE
+    ========================= */
+
+    .schedule {
+      max-width: 800px;
+
+      margin: auto;
+
+      position: relative;
+    }
+
+    .schedule::before {
+      content: "";
+
+      position: absolute;
+
+      left: 92px;
+
+      top: 0;
+      bottom: 0;
+
+      width: 1px;
+
+      background:
+        linear-gradient(
+          transparent,
+          var(--blue),
+          var(--purple),
+          transparent
+        );
+    }
+
+    .schedule-item {
+      display: grid;
+
+      grid-template-columns:
+        75px 1fr;
+
+      gap: 45px;
+
+      position: relative;
+
+      margin-bottom: 30px;
+    }
+
+    .schedule-time {
+      color: var(--blue-light);
+
+      font-size: .85rem;
+
+      padding-top: 4px;
+
+      text-align: right;
+
+      font-weight: 700;
+    }
+
+    .schedule-content {
+      position: relative;
+
+      padding: 20px;
+
+      background:
+        rgba(12,12,25,.8);
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 10px;
+    }
+
+    .schedule-content::before {
+      content: "";
+
+      width: 10px;
+      height: 10px;
+
+      position: absolute;
+
+      left: -51px;
+      top: 25px;
+
+      background:
+        var(--purple);
+
+      border-radius: 50%;
+
+      box-shadow:
+        0 0 15px var(--purple);
+    }
+
+    .schedule-content h3 {
+      font-size: 1rem;
+    }
+
+    .schedule-content p {
+      color: var(--muted);
+
+      font-size: .85rem;
+    }
+
+
+    /* =========================
+       REGISTER
+    ========================= */
+
+    .register-box {
+      max-width: 850px;
+
+      margin: auto;
+
+      text-align: center;
+
+      padding: 60px 30px;
+
+      position: relative;
+
+      overflow: hidden;
+
+      border:
+        1px solid
+        rgba(96, 80, 255, .4);
+
+      border-radius: 18px;
+
+      background:
+        radial-gradient(
+          circle at 20% 20%,
+          rgba(36,119,255,.14),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 80% 80%,
+          rgba(155,53,255,.14),
+          transparent 30%
+        ),
+        #0a0a15;
+    }
+
+    .register-box h2 {
+      margin-bottom: 12px;
+
+      font-size:
+        clamp(1.6rem, 4vw, 2.5rem);
+    }
+
+    .register-box p {
+      color: var(--muted);
+
+      max-width: 600px;
+
+      margin: 0 auto 28px;
+    }
+
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, 1fr);
+
+      gap: 20px;
+
+      max-width: 700px;
+
+      margin: auto;
+    }
+
+    .contact-card {
+      padding: 25px;
+
+      background:
+        var(--card);
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 10px;
+
+      text-align: center;
+    }
+
+    .contact-card span {
+      display: block;
+
+      font-size: 1.8rem;
+
+      margin-bottom: 5px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+    }
+
+    .facebook {
+      color: #4da3ff;
+
+      transition: .3s;
+    }
+
+    .facebook:hover {
+      color: #9b7cff;
+
+      text-shadow:
+        0 0 10px
+        rgba(77,163,255,.7);
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      border-top:
+        1px solid var(--border);
+
+      padding: 35px 0;
+
+      text-align: center;
+
+      background: #030308;
+    }
+
+    .footer-logo {
+      font-size: 1.2rem;
+
+      letter-spacing: 4px;
+
+      color: var(--purple-light);
+
+      margin-bottom: 8px;
+
+      font-weight: 900;
+    }
+
+    footer p {
+      color: #68687b;
+
+      font-size: .8rem;
+    }
+
+
+    /* =========================
+       ANIMATION
+    ========================= */
+
+    .reveal {
+      opacity: 0;
+
+      transform:
+        translateY(20px);
+
+      transition:
+        opacity .6s ease,
+        transform .6s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+
+      transform:
+        translateY(0);
+    }
+
+
+    /* =========================
+       BLACK HOLE MOTION
+    ========================= */
+
+    @keyframes ringSpin {
+      from { transform: rotateX(64deg) rotateZ(12deg) rotate(0deg); }
+      to   { transform: rotateX(64deg) rotateZ(12deg) rotate(360deg); }
+    }
+
+    @keyframes ringSpinReverse {
+      from { transform: rotateX(69deg) rotateZ(-18deg) rotate(360deg); }
+      to   { transform: rotateX(69deg) rotateZ(-18deg) rotate(0deg); }
+    }
+
+    @keyframes accretionPulse {
+      0%, 100% { opacity: .66; transform: scale(.98); }
+      50% { opacity: 1; transform: scale(1.025); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: .35; transform: scale(.96); }
+      50% { opacity: .72; transform: scale(1.04); }
+    }
+
+    @keyframes holeFloat {
+      0% {
+        transform: translate3d(0, 0, 0) scale(.92) rotate(-3deg);
+      }
+      35% {
+        transform: translate3d(55px, -35px, 0) scale(1.02) rotate(2deg);
+      }
+      70% {
+        transform: translate3d(-35px, 45px, 0) scale(.97) rotate(-2deg);
+      }
+      100% {
+        transform: translate3d(90px, 15px, 0) scale(1.08) rotate(4deg);
+      }
+    }
+
+    @keyframes starsDrift {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-45px, 35px, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 800px) {
+
+      .nav-links {
+        position: absolute;
+
+        top: 75px;
+        left: 0;
+
+        width: 100%;
+
+        display: none;
+
+        flex-direction: column;
+
+        gap: 0;
+
+        padding: 10px 5%;
+
+        background:
+          rgba(5,5,11,.97);
+
+        border-bottom:
+          1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        padding: 13px 0;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .info-grid,
+      .activity-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        letter-spacing: 4px;
+      }
+
+      .schedule::before {
+        left: 68px;
+      }
+
+      .schedule-item {
+        grid-template-columns:
+          55px 1fr;
+
+        gap: 35px;
+      }
+
+      .schedule-content::before {
+        left: -41px;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      section {
+        padding: 75px 0;
+      }
+
+      .hero {
+        min-height: 90vh;
+      }
+
+      .hero h1 {
+        font-size: 3.7rem;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .game-item {
+        align-items: flex-start;
+      }
+
+      .status {
+        display: none;
+      }
+
+      .game-name {
+        gap: 10px;
+      }
+
+      .game-logo {
+        width: 42px;
+        height: 42px;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <div class="black-hole-field" aria-hidden="true">
+    <div class="black-hole one">
+      <span class="ring"></span>
+      <span class="ring ring-2"></span>
+      <span class="glow"></span>
+    </div>
+
+    <div class="black-hole two">
+      <span class="ring"></span>
+      <span class="ring ring-2"></span>
+      <span class="glow"></span>
+    </div>
+
+    <div class="black-hole three">
+      <span class="ring"></span>
+      <span class="ring ring-2"></span>
+      <span class="glow"></span>
+    </div>
+  </div>
+
+  <!-- =========================
+       NAVBAR
+  ========================= -->
+
+  <nav>
+    <div class="container nav-inner">
+
+      <a href="#home" class="logo">
+        REQUIEM
+      </a>
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="เปิดเมนู"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+
+        <li>
+          <a href="#home">หน้าแรก</a>
+        </li>
+
+        <li>
+          <a href="#about">รายละเอียด</a>
+        </li>
+
+        <li>
+          <a href="#activities">กิจกรรม</a>
+        </li>
+
+        <li>
+          <a href="#games">เกม</a>
+        </li>
+
+        <li>
+          <a href="#schedule">กำหนดการ</a>
+        </li>
+
+        <li>
+          <a href="#contact">ติดต่อ</a>
+        </li>
+
+      </ul>
+
+    </div>
+  </nav>
+
+
+  <!-- =========================
+       HERO
+  ========================= -->
+
+  <header class="hero" id="home">
+
+    <div class="container">
+
+      <div class="hero-content">
+
+        <span class="badge">
+          SCHOOL E-SPORTS TOURNAMENT
+        </span>
+
+        <h1>
+          REQUIEM
+        </h1>
+
+        <h2>
+          ENTER THE DARKNESS. PLAY FOR GLORY.
+        </h2>
+
+        <p>
+          สนามแข่งขัน E-Sports แห่งความดุเดือด
+          ที่เหล่านักเรียนจะได้พิสูจน์ฝีมือ
+          สร้างทีม และก้าวขึ้นสู่จุดสูงสุดของ REQUIEM
+        </p>
+
+        <div class="hero-buttons">
+
+          <a
+            href="#register"
+            class="btn btn-primary"
+          >
+            ⚡ JOIN REQUIEM
+          </a>
+
+          <a
+            href="#schedule"
+            class="btn btn-outline"
+          >
+            ดูกำหนดการ
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- =========================
+       EVENT DETAILS
+  ========================= -->
+
+  <section id="about">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <span>
+          EVENT INTEL
+        </span>
+
+        <h2>
+          รายละเอียดงาน
+        </h2>
+
+        <p>
+          เตรียมตัวให้พร้อม
+          แล้วเข้าสู่สนามแข่งขันของ REQUIEM
+        </p>
+
+      </div>
+
+
+      <div class="info-grid">
+
+        <div class="info-card reveal">
+
+          <div class="info-icon">
+            📅
+          </div>
+
+          <h3>
+            วันที่
+          </h3>
+
+          <p>
+            วันที่ 22
+          </p>
+
+        </div>
+
+
+        <div class="info-card reveal">
+
+          <div class="info-icon">
+            ⏰
+          </div>
+
+          <h3>
+            เวลา
+          </h3>
+
+          <p>
+            15:45 น.
+          </p>
+
+        </div>
+
+
+        <div class="info-card reveal">
+
+          <div class="info-icon">
+            📍
+          </div>
+
+          <h3>
+            สถานที่
+          </h3>
+
+          <p>
+            โรงเรียนเมตตาวิทยา
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       ACTIVITIES
+  ========================= -->
+
+  <section id="activities">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <span>
+          MAIN EVENTS
+        </span>
+
+        <h2>
+          กิจกรรมเด่น
+        </h2>
+
+        <p>
+          สามโหมดการแข่งขัน
+          ที่จะตัดสินว่าใครคือผู้เล่นตัวจริง
+        </p>
+
+      </div>
+
+
+      <div class="activity-grid">
+
+        <article class="activity-card reveal">
+
+          <div class="activity-number">
+            01
+          </div>
+
+          <div class="activity-icon">
+            🎮
+          </div>
+
+          <h3>
+            E-Sports
+          </h3>
+
+          <p>
+            ศึกการแข่งขันเกมสุดเข้มข้น
+            วัดทั้งฝีมือ การสื่อสาร
+            และการวางแผน
+          </p>
+
+        </article>
+
+
+        <article class="activity-card reveal">
+
+          <div class="activity-number">
+            02
+          </div>
+
+          <div class="activity-icon">
+            ⚔️
+          </div>
+
+          <h3>
+            1v1 Tournament
+          </h3>
+
+          <p>
+            ตัวต่อตัว ไม่มีเพื่อนช่วย
+            มีเพียงฝีมือของคุณเท่านั้น
+            ที่จะตัดสินชัยชนะ
+          </p>
+
+        </article>
+
+
+        <article class="activity-card reveal">
+
+          <div class="activity-number">
+            03
+          </div>
+
+          <div class="activity-icon">
+            👥
+          </div>
+
+          <h3>
+            5v5 Team Battle
+          </h3>
+
+          <p>
+            รวมทีม 5 คน
+            วางแผนให้เหนือคู่แข่ง
+            และต่อสู้เพื่อคว้าชัยชนะ
+          </p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       GAMES
+  ========================= -->
+
+  <section id="games">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <span>
+          COMPETITION
+        </span>
+
+        <h2>
+          เกมและทีมที่เข้าแข่งขัน
+        </h2>
+
+        <p>
+          เลือกสนามของคุณ
+          แล้วพิสูจน์ฝีมือใน REQUIEM
+        </p>
+
+      </div>
+
+
+      <div class="game-list">
+
+
+        <!-- VALORANT -->
+
+        <div class="game-item reveal">
+
+          <div class="game-name">
+
+            <div class="game-logo">
+              🔴
+            </div>
+
+            <div>
+
+              <h3>
+                VALORANT
+              </h3>
+
+              <p>
+                E-Sports • Team Battle
+              </p>
+
+            </div>
+
+          </div>
+
+          <span class="status">
+            5v5
+          </span>
+
+        </div>
+
+
+        <!-- CS:GO -->
+
+        <div class="game-item reveal">
+
+          <div class="game-name">
+
+            <div class="game-logo">
+              ⚔️
+            </div>
+
+            <div>
+
+              <h3>
+                CS:GO
+              </h3>
+
+              <p>
+                E-Sports • Team Battle
+              </p>
+
+            </div>
+
+          </div>
+
+          <span class="status">
+            5v5
+          </span>
+
+        </div>
+
+
+        <!-- BRAWL STARS -->
+
+        <div class="game-item reveal">
+
+          <div class="game-name">
+
+            <div class="game-logo">
+              ⭐
+            </div>
+
+            <div>
+
+              <h3>
+                BRAWL STARS
+              </h3>
+
+              <p>
+                E-Sports • 1v1 Tournament
+              </p>
+
+            </div>
+
+          </div>
+
+          <span class="status">
+            1v1
+          </span>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       SCHEDULE
+  ========================= -->
+
+  <section id="schedule">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <span>
+          TIMELINE
+        </span>
+
+        <h2>
+          กำหนดการ
+        </h2>
+
+        <p>
+          เตรียมตัวให้พร้อมสำหรับวันแห่งการแข่งขัน
+        </p>
+
+      </div>
+
+
+      <div class="schedule">
+
+
+        <div class="schedule-item reveal">
+
+          <div class="schedule-time">
+            15:45
+          </div>
+
+          <div class="schedule-content">
+
+            <h3>
+              เปิดงาน REQUIEM
+            </h3>
+
+            <p>
+              รวมตัวผู้เข้าแข่งขัน
+              และเตรียมเข้าสู่สนาม
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="schedule-item reveal">
+
+          <div class="schedule-time">
+            16:00
+          </div>
+
+          <div class="schedule-content">
+
+            <h3>
+              เริ่มการแข่งขัน E-Sports
+            </h3>
+
+            <p>
+              เข้าสู่การแข่งขัน
+              รอบแรก
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="schedule-item reveal">
+
+          <div class="schedule-time">
+            17:00
+          </div>
+
+          <div class="schedule-content">
+
+            <h3>
+              1v1 Tournament
+            </h3>
+
+            <p>
+              ศึกตัวต่อตัว
+              เพื่อค้นหาผู้เล่นที่แข็งแกร่งที่สุด
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="schedule-item reveal">
+
+          <div class="schedule-time">
+            18:00
+          </div>
+
+          <div class="schedule-content">
+
+            <h3>
+              5v5 Team Battle
+            </h3>
+
+            <p>
+              การแข่งขันทีม
+              รอบสำคัญ
+            </p>
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       REGISTER
+  ========================= -->
+
+  <section id="register">
+
+    <div class="container">
+
+      <div class="register-box">
+
+        <div class="section-title">
+
+          <span>
+            READY PLAYER?
+          </span>
+
+          <h2>
+            พร้อมเข้าสู่ REQUIEM หรือยัง?
+          </h2>
+
+        </div>
+
+        <p>
+          รวมทีม เตรียมฝีมือ
+          และเข้าร่วมการแข่งขัน
+          เพื่อพิสูจน์ว่าคุณคือผู้เล่น
+          ที่คู่ควรกับชัยชนะ
+        </p>
+
+
+        <!--
+          เปลี่ยน href="#" เป็น Google Form
+          เมื่อมีลิงก์ลงทะเบียนจริง
+        -->
+
+        <a
+          href="#"
+          class="btn btn-primary"
+          id="joinBtn"
+        >
+          ⚡ JOIN REQUIEM
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       CONTACT
+  ========================= -->
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="section-title">
+
+        <span>
+          CONTACT
+        </span>
+
+        <h2>
+          ติดต่อเรา
+        </h2>
+
+        <p>
+          ติดตามข่าวสาร
+          และรายละเอียดการแข่งขัน
+        </p>
+
+      </div>
+
+
+      <div class="contact-grid">
+
+
+        <div class="contact-card reveal">
+
+          <span>
+            🏫
+          </span>
+
+          <h3>
+            โรงเรียนเมตตาวิทยา
+          </h3>
+
+          <p>
+            สถานที่จัดงาน REQUIEM
+          </p>
+
+        </div>
+
+
+        <div class="contact-card reveal">
+
+          <span>
+            📘
+          </span>
+
+          <h3>
+            Facebook
+          </h3>
+
+          <!--
+            เปลี่ยน # เป็น Facebook จริง
+          -->
+
+          <p>
+
+            <a
+              href="#"
+              class="facebook"
+              id="facebookLink"
+            >
+              REQUIEM Official
+            </a>
+
+          </p>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-logo">
+        REQUIEM
+      </div>
+
+      <p>
+        © 2026 REQUIEM E-Sports Tournament
+        · โรงเรียนเมตตาวิทยา
+      </p>
+
+      <p>
+        ENTER THE DARKNESS. PLAY FOR GLORY.
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================= -->
+
+  <script>
+
+    /* =====================
+       MOBILE MENU
+    ===================== */
+
+    const menuBtn =
+      document.getElementById("menuBtn");
+
+    const navLinks =
+      document.getElementById("navLinks");
+
+
+    menuBtn.addEventListener(
+      "click",
+      function () {
+
+        navLinks.classList.toggle(
+          "active"
+        );
+
+        const isOpen =
+          navLinks.classList.contains(
+            "active"
+          );
+
+        menuBtn.setAttribute(
+          "aria-expanded",
+          isOpen
+        );
+
+      }
+    );
+
+
+    /* =====================
+       CLOSE MOBILE MENU
+    ===================== */
+
+    document
+      .querySelectorAll(".nav-links a")
+      .forEach(function (link) {
+
+        link.addEventListener(
+          "click",
+          function () {
+
+            navLinks.classList.remove(
+              "active"
+            );
+
+            menuBtn.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+          }
+        );
+
+      });
+
+
+    /* =====================
+       JOIN BUTTON
+    ===================== */
+
+    const joinBtn =
+      document.getElementById(
+        "joinBtn"
+      );
+
+
+    joinBtn.addEventListener(
+      "click",
+      function (event) {
+
+        if (
+          this.getAttribute("href")
+          === "#"
+        ) {
+
+          event.preventDefault();
+
+          alert(
+            "ระบบลงทะเบียนกำลังเตรียมพร้อม!\n\n" +
+            "กรุณาติดต่อผู้จัดงาน REQUIEM"
+          );
+
+        }
+
+      }
+    );
+
+
+    /* =====================
+       SCROLL ANIMATION
+    ===================== */
+
+    const observer =
+      new IntersectionObserver(
+        function (entries) {
+
+          entries.forEach(
+            function (entry) {
+
+              if (
+                entry.isIntersecting
+              ) {
+
+                entry.target.classList.add(
+                  "show"
+                );
+
+                observer.unobserve(
+                  entry.target
+                );
+
+              }
+
+            }
+          );
+
+        },
+        {
+          threshold: 0.1
+        }
+      );
+
+
+    document
+      .querySelectorAll(".reveal")
+      .forEach(function (element) {
+
+        observer.observe(
+          element
+        );
+
+      });
+
+  </script>
+
+</body>
+</html>
